@@ -31,6 +31,15 @@ export default defineConfig({
 		'unicorn/prefer-array-some': 'error',
 		'max-depth': ['error', 4],
 
+		'eslint-plugin-simple-import-sort/imports': [
+			'error',
+			{
+        // The default grouping, but with no blank lines.
+        groups: [["^\\u0000", "^@?\\w", "^", "^\\."]],
+      }
+		],
+		'eslint-plugin-simple-import-sort/exports': 'error',
+
 		'typescript/no-misused-promises': [
 			'error',
 			{
