@@ -2,7 +2,8 @@
 	"name": "@adiwajshing/oxlint-config",
 	"version": "3.0.0",
 	"files": [
-		"oxlint.config.*"
+		"oxlint.config.*",
+		"plugins"
 	],
 	"type": "module",
 	"exports": {

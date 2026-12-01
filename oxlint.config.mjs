@@ -1,10 +1,16 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'oxlint'
+
+const noNestedTernaryPlugin = fileURLToPath(
+	new URL('./plugins/no-nested-ternary.js', import.meta.url)
+)
 
 export default defineConfig({
 	plugins: ['typescript', 'unicorn', 'oxc'],
 	jsPlugins: [
 		'@stylistic/eslint-plugin',
-		'eslint-plugin-simple-import-sort'
+		'eslint-plugin-simple-import-sort',
+		noNestedTernaryPlugin
 	],
 	env: {
 		browser: true
@@ -87,6 +93,10 @@ export default defineConfig({
 		'no-extra-boolean-cast': ['error'],
 
 		'no-unneeded-ternary': ['error'],
+		'max-nested-ternary/no-nested-ternary': [
+			'error',
+			{ maxNestingDepth: 2 }
+		],
 
 		'no-constant-condition': ['error'],
 		'no-constant-binary-expression': 'error',

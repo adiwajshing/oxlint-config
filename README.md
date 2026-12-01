@@ -35,9 +35,11 @@ import sorting and supported stylistic fixes.
 
 ## Notes
 
-- Oxlint runs native rules and the `@stylistic` and `simple-import-sort` JS
-  plugins.
+- Oxlint runs native rules and the `@stylistic`, `simple-import-sort`, and
+  bundled `max-nested-ternary` JS plugins.
 - The config enforces tabs, an 80-character line width, single quotes, no
   semicolons, LF line endings, one JSX attribute per line, and the configured
   React/project import grouping.
+- Ternary expressions may be nested at most 2 levels deep (up to 3 ternaries
+  per chain); deeper nesting is reported.
 - This config was ported from ESLint to Oxlint using LLM support. The work was verified, and reviewed by myself.
