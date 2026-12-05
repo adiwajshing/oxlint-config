@@ -40,9 +40,9 @@ export default defineConfig({
 		'eslint-plugin-simple-import-sort/imports': [
 			'error',
 			{
-        // The default grouping, but with no blank lines.
-        groups: [["^\\u0000", "^@?\\w", "^", "^\\."]],
-      }
+				// The default grouping, but with no blank lines.
+				groups: [['^\\u0000', '^@?\\w', '^', '^\\.']]
+			}
 		],
 		'eslint-plugin-simple-import-sort/exports': 'error',
 

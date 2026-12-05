@@ -20,12 +20,20 @@
 		"eslint-plugin-simple-import-sort": "^14.0.0"
 	},
 	"devDependencies": {
-		"oxlint": "^1.77.0",
-		"oxlint-tsgolint": "^7.0.2001",
-		"typescript": "^7.0.2"
+		"oxlint": "^1.92.0",
+		"tsrs": "7.1.0-beta.tsrs9"
 	},
 	"peerDependencies": {
-		"oxlint": "*",
-		"oxlint-tsgolint": "*"
+		"oxlint": ">=1.92.0",
+		"oxlint-tsgolint": "*",
+		"tsrs": "*"
+	},
+	"peerDependenciesMeta": {
+		"oxlint-tsgolint": {
+			"optional": true
+		},
+		"tsrs": {
+			"optional": true
+		}
 	}
 }

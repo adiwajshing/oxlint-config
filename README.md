@@ -6,8 +6,11 @@ General Typescript lint and style rules I use, powered by
 To use in your project:
 
 ```
-npm i git+https://github.com/adiwajshing/oxlint-config oxlint oxlint-tsgolint --save-dev
+npm i git+https://github.com/adiwajshing/oxlint-config oxlint tsrs --save-dev
 ```
+
+`tsrs` is the type-aware backend (needs `oxlint` 1.92.0 or later). You can use
+`oxlint-tsgolint` instead if you prefer; install only one of the two.
 
 To use the old `eslint` config, use the `eslint` branch:
 ```
@@ -24,7 +27,7 @@ export default defineConfig({
 	extends: [config],
 	options: {
 		// required if you use type-aware rules (e.g. no-misused-promises);
-		// also requires the `oxlint-tsgolint` package
+		// also requires the `tsrs` (or `oxlint-tsgolint`) package
 		typeAware: true,
 	},
 })
