@@ -25,6 +25,10 @@ const require = createRequire(import.meta.url)
 const dprintModule
 	= require('@ben_12/eslint-plugin-dprint/dist/lib/dprint/dprint.js')
 const format = dprintModule.format
+// the plugin looks `@dprint/typescript` up from its own location, which fails
+// silently when a package manager nests it under this package, as npm does for
+// a git dependency. Hand it over explicitly, resolved from here.
+const typescriptFormatter = require('@dprint/typescript')
 
 // importing this file changes nothing; the first `create` swaps `format` and
 // opens the cache
@@ -66,6 +70,7 @@ function install() {
 			)
 		}
 
+		formatterInput ||= typescriptFormatter
 		return cache.run(
 			JSON.stringify([filePath, config, configFile, hostConfigs]),
 			fileText,
