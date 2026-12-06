@@ -1,6 +1,6 @@
 {
 	"name": "@adiwajshing/oxlint-config",
-	"version": "3.0.0",
+	"version": "4.0.0",
 	"files": [
 		"oxlint.config.*",
 		"plugins"
@@ -13,11 +13,15 @@
 	},
 	"scripts": {
 		"lint": "oxlint -c oxlint.config.mjs",
-		"lint:fix": "npm run lint -- --fix"
+		"lint:fix": "npm run lint -- --fix",
+		"test": "node --test"
 	},
 	"dependencies": {
+		"@ben_12/eslint-plugin-dprint": "^1.34.0",
+		"@dprint/typescript": "^0.101.0",
 		"@stylistic/eslint-plugin": "^5.10.0",
-		"eslint-plugin-simple-import-sort": "^14.0.0"
+		"eslint-plugin-simple-import-sort": "^14.0.0",
+		"oxc-parser": "^0.161.0"
 	},
 	"devDependencies": {
 		"oxlint": "^1.92.0",
