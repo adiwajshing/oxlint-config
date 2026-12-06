@@ -1,13 +1,140 @@
+import dprint from '@ben_12/eslint-plugin-dprint'
 import assert from 'node:assert'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
 import { parseSync as parseText } from 'oxc-parser'
+import { createCache } from './cache.mjs'
 
-// dprint cannot print our house layout (docs/line-break-spec.md): it hugs
+// dprint always prints `async (x) =>` and `catch {}`, and has no option for
+// `async(x) =>` or `catch{}`, which is our house style. Drop only the
+// diagnostics that insert those spaces.
+// It also cannot print our house layout (docs/line-break-spec.md): it hugs
 // non-last arguments, breaks after `=>`, keeps the first call on the head of a
-// chain and never breaks before `=`. These rules rewrite dprint's output, so
-// the layout stays a function of the AST and the line width alone.
-// ponytail: text-level rewrites, so ranges with comments or multi-line
-// literals are left as dprint printed them. If dprint gains options for
-// these layouts, delete this file.
+// chain and never breaks before `=`. Its output is rewritten by the layout
+// rules below before the plugin diffs it, so the layout stays a function of
+// the AST and the line width alone.
+// ponytail: the layout rules are text-level rewrites, so ranges with comments
+// or multi-line literals are left as dprint printed them. If dprint ever adds
+// options for these, delete this wrapper and load
+// @ben_12/eslint-plugin-dprint directly.
+const typescript = dprint.rules.typescript
+
+// the plugin calls `format` through its module exports on every run
+const require = createRequire(import.meta.url)
+const dprintModule
+	= require('@ben_12/eslint-plugin-dprint/dist/lib/dprint/dprint.js')
+const format = dprintModule.format
+
+// importing this file changes nothing; the first `create` swaps `format` and
+// opens the cache
+let installed = false
+function install() {
+	if(installed) {
+		return
+	}
+
+	installed = true
+	// the result depends on this code, on what it runs on, and on the file
+	const cache = createCache(
+		join(process.cwd(), 'node_modules', '.cache', 'oxlint-config'),
+		[
+			readFileSync(new URL(import.meta.url), 'utf8'),
+			...['@ben_12/eslint-plugin-dprint', '@dprint/typescript', 'oxc-parser']
+				.map(name => require(`${name}/package.json`).version)
+		].join('\n')
+	)
+
+	dprintModule.format = (
+		configFile,
+		config,
+		hostConfigs,
+		filePath,
+		fileText,
+		configName,
+		formatterInput
+	) => {
+		if(configName !== 'typescript') {
+			return format(
+				configFile,
+				config,
+				hostConfigs,
+				filePath,
+				fileText,
+				configName,
+				formatterInput
+			)
+		}
+
+		return cache.run(
+			JSON.stringify([filePath, config, configFile, hostConfigs]),
+			fileText,
+			() => {
+				const source = unwrapArrowBodies(fileText, filePath)
+				const formatted = format(
+					configFile,
+					config,
+					hostConfigs,
+					filePath,
+					source,
+					configName,
+					formatterInput
+				)
+				return layout(formatted, {
+					filename: filePath,
+					source,
+					lineWidth: config.lineWidth,
+					indentWidth: config.indentWidth,
+					formatSnippet: (snippet, lineWidth) => format(
+						configFile,
+						{ ...config, lineWidth },
+						hostConfigs,
+						filePath,
+						snippet,
+						configName,
+						formatterInput
+					)
+				})
+			}
+		)
+	}
+}
+
+export default {
+	meta: { name: 'dprint' },
+	rules: {
+		extended: {
+			...typescript,
+			create(context) {
+				install()
+				const { sourceCode } = context
+				const wrapped = Object.create(context, {
+					report: {
+						value(descriptor) {
+							if(!isHouseStyleSpace(descriptor.loc)) {
+								context.report(descriptor)
+							}
+						}
+					}
+				})
+				return typescript.create(wrapped)
+
+				function isHouseStyleSpace({ start, end }) {
+					// an "add" difference has an empty range
+					if(start.line !== end.line || start.column !== end.column) {
+						return false
+					}
+
+					const index = sourceCode.getIndexFromLoc(start)
+					const { text } = sourceCode
+					const keyword = text.slice(index - 5, index)
+					return (keyword === 'async' && text[index] === '(')
+						|| (keyword === 'catch' && text[index] === '{')
+				}
+			}
+		}
+	}
+}
 
 const MAX_REWRITES = 10_000
 // dprint prints anything that can be one line on one line at this width
@@ -112,7 +239,7 @@ const KEEP_PARENS = new Set([
 	'SequenceExpression'
 ])
 
-export function unwrapArrowBodies(text, filename) {
+function unwrapArrowBodies(text, filename) {
 	const { errors } = parseSync(filename, text)
 	return errors.length
 		? text

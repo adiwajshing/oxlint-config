@@ -4,7 +4,7 @@ import { defineConfig } from 'oxlint'
 const noNestedTernaryPlugin
 	= fileURLToPath(new URL('./plugins/no-nested-ternary.js', import.meta.url))
 const dprintPlugin
-	= fileURLToPath(new URL('./plugins/dprint.mjs', import.meta.url))
+	= fileURLToPath(new URL('./plugins/dprint-extended.mjs', import.meta.url))
 const preferExpressionBodyPlugin = fileURLToPath(
 	new URL('./plugins/prefer-expression-body.js', import.meta.url)
 )
@@ -28,9 +28,10 @@ export default defineConfig({
 		typeCheck: true
 	},
 	rules: {
-		// dprint owns line breaks, indentation and spacing; plugins/dprint.mjs
-		// adds the house layout it cannot print (docs/line-break-spec.md). Padding
-		// lines, import sorting and JSX hygiene stay with the other plugins.
+		// dprint owns line breaks, indentation and spacing;
+		// plugins/dprint-extended.mjs adds the house layout it cannot print
+		// (docs/line-break-spec.md). Padding lines, import sorting and JSX
+		// hygiene stay with the other plugins.
 		'dprint/extended': ['error', {
 			config: {
 				lineWidth: 80,

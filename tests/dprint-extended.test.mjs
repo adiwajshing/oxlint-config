@@ -2,7 +2,7 @@ import assert from 'node:assert'
 import { createRequire } from 'node:module'
 import { describe, it } from 'node:test'
 import config from '../oxlint.config.mjs'
-import { layout } from '../plugins/dprint-layout.mjs'
+import { layout } from '../plugins/dprint-extended.mjs'
 
 const { format } = createRequire(import.meta.url)(
 	'@ben_12/eslint-plugin-dprint/dist/lib/dprint/dprint.js'

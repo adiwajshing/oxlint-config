@@ -5,7 +5,7 @@ source's previous layout is never consulted.
 
 Status tags:
 - `[dprint]` produced by dprint with the current config
-- `[built]` produced by `plugins/dprint-layout.mjs` today
+- `[built]` produced by `plugins/dprint-extended.mjs` today
 
 ## 0. Definitions
 

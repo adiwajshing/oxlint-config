@@ -9,7 +9,7 @@ npm i git+https://github.com/adiwajshing/oxlint-config oxlint tsrs --save-dev
 
 You can use `oxlint-tsgolint` instead of  `tsrs` if you prefer; install only one of the two.
 
-Then create an `oxlint.config.ts`:
+Create an `oxlint.config.ts`:
 
 ```ts
 import { defineConfig } from 'oxlint'
@@ -32,7 +32,7 @@ import sorting and supported stylistic fixes.
 
 All the plugins here were written by the generous use of clankers: Sonnet 5.5 and Deepseek 4.1 Flash. I've not reviewed the code myself, because the quality of the code here isn't really a concern, as it's not serving any production purpose. When the clankers confuse themselves with their own slop, I'll step in. Pls read code in production tho 🙏
 
-It's fairly performant too, with `tsrs` -- a 150k line project takes ~3s to lint on a M2 Macbook pro with 4 threads.
+It's fairly performant too, with `tsrs` -- a 150k line (warmed cache) project takes ~3s to lint on a M2 Macbook pro with 4 threads.
 
 ## ESLint
 
@@ -50,9 +50,9 @@ Most of the design of this package is to greedily format lines, each piece of co
 
 Here's a brief on each of the custom plugins:
 
-### `dprint/extended` ([plugins/dprint.mjs](plugins/dprint.mjs))
+### `dprint/extended` ([plugins/dprint-extended.mjs](plugins/dprint-extended.mjs))
 
-Most of the important stuff lives here. Wraps `@ben_12/eslint-plugin-dprint` and runs dprint's output through a post-processor ([plugins/dprint-layout.mjs](plugins/dprint-layout.mjs)) that applies layout dprint can't do (specified in the spec): hugged arguments, wrapped comments, forced starting a line w operator and so on. Results are cached in `node_modules/.cache`. Autofixable.
+Most of the important stuff lives here. Wraps `@ben_12/eslint-plugin-dprint` and runs dprint's output through a post-processor that applies layout dprint can't do (specified in the spec): hugged arguments, wrapped comments, forced starting a line w operator and so on. Results are cached in `node_modules/.cache`. Autofixable.
 
 ```ts
 // fails
