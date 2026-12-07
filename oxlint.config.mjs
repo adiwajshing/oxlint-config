@@ -10,6 +10,9 @@ const preferExpressionBodyPlugin = fileURLToPath(
 )
 const testNamesPlugin
 	= fileURLToPath(new URL('./plugins/test-names.js', import.meta.url))
+const noInlineCompositeParamPlugin = fileURLToPath(
+	new URL('./plugins/no-inline-composite-param.js', import.meta.url)
+)
 
 export default defineConfig({
 	plugins: ['typescript', 'unicorn', 'oxc'],
@@ -19,6 +22,7 @@ export default defineConfig({
 		noNestedTernaryPlugin,
 		preferExpressionBodyPlugin,
 		testNamesPlugin,
+		noInlineCompositeParamPlugin,
 		dprintPlugin
 	],
 	env: { browser: true },
@@ -118,6 +122,7 @@ export default defineConfig({
 		'arrow-body/prefer-expression': 'error',
 		'test-names/fits-line': 'error',
 		'test-names/prefer-it': 'error',
+		'param-types/no-inline-composite-param': 'error',
 
 		'no-constant-condition': ['error'],
 		'no-constant-binary-expression': 'error',

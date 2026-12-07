@@ -133,6 +133,20 @@ promise.then(res => {
 promise.then(res => setResult(res))
 ```
 
+### `param-types/no-inline-composite-param`
+
+Bans parameters typed with an inline object literal type, alone or inside a union, intersection or parentheses. Name the type instead. Function types, constructor types, named types, `Record<…>` and tuples are fine.
+
+```ts
+// fails
+function send(props: { to: string, body: string }) {}
+
+// passes
+type SendProps = { to: string, body: string }
+function send(props: SendProps) {}
+function on(callback: (x: number) => void) {}
+```
+
 ### `test-names/fits-line` and `test-names/prefer-it`
 
 Only look at `it` and `test` imported from `node:test`.
