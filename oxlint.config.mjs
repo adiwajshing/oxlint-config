@@ -13,12 +13,18 @@ const testNamesPlugin
 const noInlineCompositeParamPlugin = fileURLToPath(
 	new URL('./plugins/no-inline-composite-param.js', import.meta.url)
 )
+// oxlint resolves bare specifiers from the consuming config, where pnpm does not
+// hoist these dependencies; resolve them from here instead
+const stylisticPlugin
+	= fileURLToPath(import.meta.resolve('@stylistic/eslint-plugin'))
+const simpleImportSortPlugin
+	= fileURLToPath(import.meta.resolve('eslint-plugin-simple-import-sort'))
 
 export default defineConfig({
 	plugins: ['typescript', 'unicorn', 'oxc'],
 	jsPlugins: [
-		'@stylistic/eslint-plugin',
-		'eslint-plugin-simple-import-sort',
+		{ name: '@stylistic', specifier: stylisticPlugin },
+		{ name: 'simple-import-sort', specifier: simpleImportSortPlugin },
 		noNestedTernaryPlugin,
 		preferExpressionBodyPlugin,
 		testNamesPlugin,
